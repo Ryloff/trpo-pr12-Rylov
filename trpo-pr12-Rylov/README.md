@@ -1,38 +1,29 @@
-# trpo-pr12-Rylov
+# Практическая работа №12: Vue 3 Options API
 
-This template should help get you started developing with Vue 3 in Vite.
+## Описание работы
+Vue-приложение «Менеджер задач» на базе Options API. Реализованы компоненты, передача данных через props, события через emits, фильтрация через computed, а также состояния загрузки, ошибки и пустого списка.
 
-## Recommended IDE Setup
+## Технологии
+- Vue 3 (Options API)
+- Vite
+- JavaScript
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Требования к окружению
+- Node.js (версия ^22.18.0 или >=24.12.0)
 
-## Recommended Browser Setup
+## Запуск проекта
+1. Установите зависимости:
+   ```bash
+   npm install
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Compile and Minify for Production
-
-```sh
-npm run build
-```
+## Чек-лист проверки корректности:
+1. Запуск проекта -> Приложение открывается без ошибок в консоли.
+2. Нажатие на фильтр "Новые" -> Отображаются только задачи со статусом "new".
+3. Нажатие на фильтр "Готово" -> Отображаются только задачи со статусом "done".
+4. Удаление задачи -> Задача исчезает из списка, счетчик найденных задач уменьшается.
+5. Добавление задачи с пустым названием -> Появляется красный текст ошибки "Название задачи обязательно для заполнения".
+6. Добавление валидной задачи -> Задача появляется в общем списке, форма очищается.
+7. Фильтрация пустого списка -> Если нет задач с выбранным статусом, появляется сообщение "Нет задач по выбранному фильтру".
+8. Проверка props -> В Vue DevTools видно, что ItemCard получает объект item.
+9. Проверка emits -> При клике на "Удалить" в Vue DevTools фиксируется событие remove.
+10. Сборка проекта -> Команда `npm run build` завершается успешно без ошибок.
