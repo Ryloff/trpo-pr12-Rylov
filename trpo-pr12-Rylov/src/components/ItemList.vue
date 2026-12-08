@@ -1,27 +1,24 @@
 <template>
   <div class="item-list">
-    <!-- Используем v-for с устойчивым key по id -->
+    <!-- key по id, как и требовалось -->
     <ItemCard 
-      v-for="task in items" 
-      :key="task.id" 
-      :item="task" 
-      @remove="$emit('remove', $event)" 
+      v-for="item in items" 
+      :key="item.id" 
+      :item="item" 
+      @remove="emit('remove', $event)" 
     />
   </div>
 </template>
 
-<script>
+<script setup>
 import ItemCard from './ItemCard.vue';
 
-export default {
-  name: 'ItemList',
-  components: { ItemCard },
-  props: {
-    items: {
-      type: Array,
-      required: true
-    }
-  },
-  emits: ['remove']
-}
+defineProps({
+  items: {
+    type: Array,
+    required: true
+  }
+});
+
+const emit = defineEmits(['remove']);
 </script>

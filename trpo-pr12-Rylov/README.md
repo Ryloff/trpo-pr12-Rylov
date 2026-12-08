@@ -27,3 +27,15 @@ Vue-приложение «Менеджер задач» на базе Options A
 8. Проверка props -> В Vue DevTools видно, что ItemCard получает объект item.
 9. Проверка emits -> При клике на "Удалить" в Vue DevTools фиксируется событие remove.
 10. Сборка проекта -> Команда `npm run build` завершается успешно без ошибок.
+
+## Сравнение Options API и Composition API (на примере проекта)
+| Концепция | Options API (Работа 12) | Composition API (Работа 13) |
+| Состояние | `data() { return { items: [] } }` | `const items = ref([])` |
+| Вычисляемое | `computed: { visibleItems() {} }` | `const visibleItems = computed(() => {})` |
+| Методы | `methods: { removeItem() {} }` | `const removeItem = () => {}` |
+| Жизненный цикл| `mounted() {}` | `onMounted(() => {})` |
+| Передача данных | `props: { item: Object }` | `defineProps({ item: Object })` |
+
+## Зачем нужны composables?
+В Composition API логика может быстро разрастаться внутри одного `setup`. Чтобы избежать превращения компонента в , повторно используемую логику выносят в отдельные функции — composables (например, `useItems.js`).
+В нашем проекте composable `useItems` инкапсулирует работу с массивом, фильтрацию, состояния загрузки/ошибки и методы удаления/добавления. Он не зависит от HTML-разметки и может быть переиспользован в другом компоненте.
