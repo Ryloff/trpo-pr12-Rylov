@@ -1,11 +1,12 @@
 <template>
   <div class="item-list">
-    <!-- key по id, как и требовалось -->
+    <!-- B03: Устойчивый key (id), fallback на index только если id сломан -->
     <ItemCard 
-      v-for="item in items" 
-      :key="item.id" 
+      v-for="(item, index) in items" 
+      :key="item.id || index" 
       :item="item" 
       @remove="emit('remove', $event)" 
+      @toggle="emit('toggle', $event)"
     />
   </div>
 </template>
@@ -14,11 +15,8 @@
 import ItemCard from './ItemCard.vue';
 
 defineProps({
-  items: {
-    type: Array,
-    required: true
-  }
+  items: { type: Array, required: true }
 });
 
-const emit = defineEmits(['remove']);
+const emit = defineEmits(['remove', 'toggle']);
 </script>
