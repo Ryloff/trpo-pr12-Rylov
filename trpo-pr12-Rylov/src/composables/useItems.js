@@ -5,18 +5,16 @@ export function useItems(initialData) {
   const currentFilter = ref('all');
   const loading = ref(false);
   const error = ref(null);
-  const query = ref(''); // Добавим поиск, чтобы проверить производительность на 1000 элементов
+  const query = ref(''); 
 
   onMounted(() => {
     console.log('Composable useItems инициализирован');
   });
 
-  // Оптимизация: Фильтрация и поиск вынесены в computed (Исправление B01)
   const visibleItems = computed(() => {
     if (!items.value || items.value.length === 0) return [];
 
     return items.value.filter(item => {
-      // B04: Безопасная проверка (если title === null, используем пустую строку)
       const safeTitle = item.title || '';
       const matchesQuery = safeTitle.toLowerCase().includes(query.value.toLowerCase());
 
