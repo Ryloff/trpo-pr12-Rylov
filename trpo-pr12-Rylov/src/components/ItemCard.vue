@@ -2,7 +2,6 @@
   <div class="item-card">
     <div class="item-info">
       <h3>{{ item.title }}</h3>
-      <!-- Обработка edge case: item.active может быть undefined -->
       <p>
         Статус: 
         <span v-if="item.active === true" style="color: green;">Активен</span>
@@ -15,7 +14,6 @@
 </template>
 
 <script setup>
-// Замена props
 const props = defineProps({
   item: {
     type: Object,
@@ -23,7 +21,6 @@ const props = defineProps({
   }
 });
 
-// Замена emits
 const emit = defineEmits(['remove']);
 </script>
 
