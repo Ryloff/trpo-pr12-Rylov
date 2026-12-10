@@ -1,6 +1,5 @@
 <template>
   <div class="item-list">
-    <!-- key по id, как и требовалось -->
     <ItemCard 
       v-for="item in items" 
       :key="item.id" 
