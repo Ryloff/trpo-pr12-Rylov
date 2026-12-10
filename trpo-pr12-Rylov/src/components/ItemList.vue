@@ -1,6 +1,5 @@
 <template>
   <div class="item-list">
-    <!-- B03: Устойчивый key (id), fallback на index только если id сломан -->
     <ItemCard 
       v-for="(item, index) in items" 
       :key="item.id || index" 
