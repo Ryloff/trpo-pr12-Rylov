@@ -22,7 +22,6 @@
 </template>
 
 <script setup>
-// Объявляем props и emits (замена Options API)
 defineProps({
   currentFilter: {
     type: String,
