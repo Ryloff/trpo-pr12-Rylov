@@ -1,6 +1,5 @@
 <template>
   <div class="item-list">
-    <!-- Используем v-for с устойчивым key по id -->
     <ItemCard 
       v-for="task in items" 
       :key="task.id" 
