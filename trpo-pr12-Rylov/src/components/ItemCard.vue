@@ -12,22 +12,18 @@
 <script>
 export default {
   name: 'ItemCard',
-  // Принимаем задачу через props
   props: {
     item: {
       type: Object,
       required: true
     }
   },
-  // Объявляем событие, которое будем отправлять наверх
   emits: ['remove'],
   methods: {
     handleRemove() {
-      // Отправляем id удаляемой задачи наверх в App
       this.$emit('remove', this.item.id);
     },
     getStatusTitle(status) {
-      // Вспомогательный метод для красивого вывода статуса
       const map = {
         new: 'Новая',
         doing: 'В работе',
