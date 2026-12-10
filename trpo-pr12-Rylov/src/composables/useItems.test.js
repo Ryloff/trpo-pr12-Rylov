@@ -5,7 +5,6 @@ describe('useItems Composable', () => {
   it('безопасно обрабатывает элементы без title (B04)', () => {
     const brokenData = [{ id: 1, active: true }, { id: 2, title: null, active: true }];
     const { visibleItems } = useItems(brokenData);
-    // Проверяем, что фильтрация не падает с ошибкой
     expect(visibleItems.value.length).toBe(2);
   });
 
