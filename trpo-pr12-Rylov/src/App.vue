@@ -10,7 +10,6 @@
     <div v-if="loading" class="state-message loading">Загрузка...</div>
     <div v-else-if="error" class="state-message error">Ошибка: {{ error }}</div>
     
-    <!-- Edge case: пустой список -->
     <div v-else-if="visibleItems.length === 0" class="state-message empty">
       Нет элементов по выбранному фильтру.
     </div>
@@ -20,7 +19,6 @@
       <ItemList :items="visibleItems" @remove="removeItem" />
     </div>
 
-    <!-- Форма добавления -->
     <div class="add-form">
       <h2>Добавить элемент</h2>
       <form @submit.prevent="handleAdd">
@@ -50,7 +48,6 @@ import { useItems } from './composables/useItems';
 import ItemList from './components/ItemList.vue';
 import FilterPanel from './components/FilterPanel.vue';
 
-// Подключаем наш composable
 const { 
   currentFilter, 
   loading, 
@@ -60,12 +57,10 @@ const {
   addItem 
 } = useItems([...itemsData]);
 
-// Локальное состояние для формы
 const newTitle = ref('');
 const newActive = ref(false);
 const formError = ref(null);
 
-// Обработка добавления
 const handleAdd = () => {
   formError.value = null;
   if (!newTitle.value.trim()) {
@@ -79,14 +74,12 @@ const handleAdd = () => {
     active: newActive.value
   });
 
-  // Очистка формы
   newTitle.value = '';
   newActive.value = false;
 };
 </script>
 
 <style>
-/* Оставляем стили из работы 12 */
 .app-container { max-width: 800px; margin: 0 auto; padding: 20px; font-family: sans-serif; }
 .state-message { padding: 20px; margin: 20px 0; border-radius: 8px; text-align: center; }
 .state-message.loading { background: #e2e3e5; color: #383d41; }
