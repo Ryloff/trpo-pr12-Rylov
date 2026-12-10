@@ -1,7 +1,6 @@
 <template>
   <div class="item-card">
     <div class="item-info">
-      <!-- B04: Если title null или отсутствует, выводим заглушку -->
       <h3>{{ item.title || 'Без названия' }}</h3>
       <p>
         Статус: 
@@ -11,7 +10,6 @@
       </p>
     </div>
     
-    <!-- B02: Исправление мутации prop. Вместо изменения item.active напрямую, отправляем событие -->
     <div class="actions">
       <button @click="emit('toggle', item.id)" class="toggle-btn">
         Сменить статус
