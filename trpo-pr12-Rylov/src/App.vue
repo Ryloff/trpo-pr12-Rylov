@@ -2,14 +2,12 @@
   <div class="app-container">
     <h1>Менеджер задач</h1>
 
-    <!-- Фильтры -->
     <FilterPanel 
       :filters="filters" 
       :currentFilter="currentFilter" 
       @change-filter="currentFilter = $event" 
     />
 
-    <!-- Состояния интерфейса через v-if -->
     <div v-if="loading" class="state-message loading">Загрузка...</div>
     
     <div v-else-if="error" class="state-message error">
@@ -22,11 +20,9 @@
     
     <div v-else class="state-message success">
       <p>Найдено задач: {{ visibleItems.length }}</p>
-      <!-- Список задач -->
       <ItemList :items="visibleItems" @remove="removeItem" />
     </div>
 
-    <!-- Форма добавления (Шаг 10) -->
     <div class="add-form">
       <h2>Добавить задачу</h2>
       <form @submit.prevent="addItem">
@@ -57,7 +53,6 @@
 </template>
 
 <script>
-// Импортируем данные из JSON (локальный модуль)
 import itemsData from './data/items.json';
 import filtersData from './data/filters.json';
 import ItemList from './components/ItemList.vue';
@@ -71,16 +66,13 @@ export default {
   },
   data() {
     return {
-      // Состояние данных
-      items: [...itemsData], // Копируем, чтобы не мутировать оригинал
+      items: [...itemsData], 
       filters: [...filtersData],
       currentFilter: 'all',
       
-      // Состояния интерфейса
-      loading: false, // Для ручной проверки можно ставить true
-      error: null,    // Для ручной проверки можно ставить 'Test error'
+      loading: false, 
+      error: null,    
       
-      // Поля для формы добавления
       newItemTitle: '',
       newItemError: null,
       newItemStatus: 'new',
@@ -88,7 +80,6 @@ export default {
     };
   },
   computed: {
-    // Производное состояние: отфильтрованный список
     visibleItems() {
       if (this.currentFilter === 'all') {
         return this.items;
@@ -97,11 +88,9 @@ export default {
     }
   },
   methods: {
-    // Удаление задачи
     removeItem(id) {
       this.items = this.items.filter(item => item.id !== id);
     },
-    // Добавление задачи с минимальной валидацией
     addItem() {
       this.newItemError = null;
       if (!this.newItemTitle.trim()) {
@@ -110,7 +99,7 @@ export default {
       }
 
       const newItem = {
-        id: Date.now(), // Генерируем уникальный id
+        id: Date.now(), 
         title: this.newItemTitle.trim(),
         status: this.newItemStatus,
         priority: this.newItemPriority
@@ -118,7 +107,6 @@ export default {
 
       this.items.push(newItem);
       
-      // Очищаем форму
       this.newItemTitle = '';
       this.newItemStatus = 'new';
       this.newItemPriority = 1;
@@ -126,13 +114,11 @@ export default {
   },
   mounted() {
     console.log('Компонент App смонтирован. Данные загружены.');
-    // Здесь можно эмулировать загрузку данных, если бы мы использовали fetch
   }
 }
 </script>
 
 <style>
-/* Базовые стили */
 .app-container {
   max-width: 800px;
   margin: 0 auto;
